@@ -1,0 +1,199 @@
+{{ if and (eq .Section "post") (ne .Params.share false) }}
+
+<div class="share-box">
+  <ul class="share">
+    {{ range where site.Data.page_sharer.buttons "enable" true }}
+      {{ $pack := or .icon_pack "fas" }}
+      {{ $pack_prefix := $pack }}
+
+      {{ if in (slice "fab" "fas" "far" "fal") $pack }}
+        {{ $pack_prefix = "fa" }}
+      {{ end }}
+
+      {{ $link := replace .url "{url}" ($.Permalink | urlquery) }}
+      {{ $link = replace $link "{title}" ($.Title | urlquery) }}
+
+      {{ if eq (urls.Parse $link).Scheme "mailto" }}
+        {{ $link = replace $link "+" "%20" }}
+      {{ end }}
+
+      <li>
+        <a href="{{ $link | safeURL }}"
+           target="_blank"
+           rel="noopener"
+           class="share-btn-{{ .id }}"
+           aria-label="{{ .id }}">
+          <i class="{{ $pack }} {{ $pack_prefix }}-{{ .icon }}"></i>
+        </a>
+      </li>
+    {{ end }}
+
+    <li>
+      <button type="button"
+              class="share-btn-wechat"
+              id="wechat-share-button"
+              aria-label="Share to WeChat Moments"
+              title="WeChat">
+        <i class="fab fa-weixin"></i>
+      </button>
+    </li>
+  </ul>
+</div>
+
+<div id="wechat-share-modal" class="wechat-share-modal" aria-hidden="true">
+  <div class="wechat-share-dialog" role="dialog" aria-modal="true"
+       aria-labelledby="wechat-share-title">
+    <button type="button" id="wechat-share-close"
+            class="wechat-share-close" aria-label="Close">&times;</button>
+
+    <h3 id="wechat-share-title">Share to WeChat Moments</h3>
+    <p>Scan with WeChat, then share this article to Moments.</p>
+
+    <div id="wechat-share-qrcode"></div>
+
+    <button type="button" id="wechat-copy-link" class="wechat-copy-link">
+      Copy article link
+    </button>
+  </div>
+</div>
+
+<style>
+.share-btn-wechat {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+
+.wechat-share-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.wechat-share-modal.is-visible {
+  display: flex;
+}
+
+.wechat-share-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  padding: 28px 24px 24px;
+  border-radius: 12px;
+  background: #fff;
+  color: #333;
+  text-align: center;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+.wechat-share-dialog h3 {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+
+.wechat-share-dialog p {
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+
+#wechat-share-qrcode {
+  display: flex;
+  justify-content: center;
+  min-height: 180px;
+  margin: 0 auto 18px;
+}
+
+#wechat-share-qrcode img,
+#wechat-share-qrcode canvas {
+  max-width: 100%;
+}
+
+.wechat-share-close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  border: 0;
+  background: transparent;
+  color: #666;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.wechat-copy-link {
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 6px;
+  background: #07c160;
+  color: #fff;
+  cursor: pointer;
+}
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+(function () {
+  const button = document.getElementById('wechat-share-button');
+  const modal = document.getElementById('wechat-share-modal');
+  const closeButton = document.getElementById('wechat-share-close');
+  const qrContainer = document.getElementById('wechat-share-qrcode');
+  const copyButton = document.getElementById('wechat-copy-link');
+
+  if (!button || !modal || !qrContainer) return;
+
+  const articleUrl = {{ .Permalink | jsonify }};
+
+  function openModal() {
+    modal.classList.add('is-visible');
+    modal.setAttribute('aria-hidden', 'false');
+    qrContainer.innerHTML = '';
+
+    if (typeof QRCode === 'undefined') {
+      qrContainer.textContent = 'QR code library could not be loaded.';
+      return;
+    }
+
+    new QRCode(qrContainer, {
+      text: articleUrl,
+      width: 180,
+      height: 180,
+      correctLevel: QRCode.CorrectLevel.M
+    });
+  }
+
+  function closeModal() {
+    modal.classList.remove('is-visible');
+    modal.setAttribute('aria-hidden', 'true');
+  }
+
+  button.addEventListener('click', openModal);
+  closeButton.addEventListener('click', closeModal);
+
+  modal.addEventListener('click', function (event) {
+    if (event.target === modal) closeModal();
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') closeModal();
+  });
+
+  copyButton.addEventListener('click', async function () {
+    try {
+      await navigator.clipboard.writeText(articleUrl);
+      copyButton.textContent = 'Link copied';
+    } catch (error) {
+      copyButton.textContent = 'Please copy the page address';
+    }
+  });
+})();
+</script>
+
+{{ end }}

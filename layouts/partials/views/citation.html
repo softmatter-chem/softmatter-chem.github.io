@@ -1,0 +1,78 @@
+{{- $item := .item -}}
+{{- $has_attachments := partial "functions/has_attachments" $item -}}
+
+<div class="pub-list-item view-citation" style="margin-bottom: 1rem">
+  <i class="far fa-file-alt pub-icon" aria-hidden="true"></i>
+
+  {{- if not .hide_authors -}}
+  <span class="article-metadata li-cite-author">
+    {{- range $index, $name := $item.Params.authors -}}
+      {{- if $index }}; {{ end -}}
+
+      {{- $profile := false -}}
+      {{- $isPI := false -}}
+
+      {{- range site.Pages -}}
+        {{- if and .File (eq .Section "authors") (eq .LinkTitle $name) -}}
+          {{- $profile = . -}}
+          {{- if eq .Params.role "Principal Investigator" -}}
+            {{- $isPI = true -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+
+      {{- $parts := split $name " " -}}
+      {{- $last := index $parts (sub (len $parts) 1) -}}
+      {{- $given := first (sub (len $parts) 1) $parts -}}
+
+      {{- if $profile -}}
+        <a href="{{ $profile.RelPermalink }}">
+      {{- end -}}
+
+      {{- if $isPI }}<strong>{{ end -}}
+      {{- printf "%s, " $last -}}
+      {{- range $j, $givenName := $given -}}
+        {{- if $j }} {{ end -}}
+        {{- printf "%s." (upper (substr $givenName 0 1)) -}}
+      {{- end -}}
+      {{- if $isPI }}</strong>{{ end -}}
+
+      {{- if $profile -}}
+        </a>
+      {{- end -}}
+    {{- end -}}
+  </span>.
+  {{- end -}}
+
+  
+
+  <a>{{ $item.Title }}</a>.
+
+  {{ with $item.Params.publication }}
+    {{ . | markdownify }}
+  {{ end }}
+
+   <strong>{{ $item.Date.Format "2006" }}</strong>,
+
+  {{ with $item.Params.volume }}
+    {{ . }}
+  {{ end }}
+
+  {{ with $item.Params.issue }}
+    ({{ . }})
+  {{ end }}
+
+  {{ with $item.Params.pages }}
+    , {{ . }}
+  {{ end }}
+
+  {{ with $item.Params.doi }}
+    <a href="https://doi.org/{{ . }}">https://doi.org/{{ . }}</a>.
+  {{ end }}
+
+  {{ if $has_attachments }}
+    <div class="btn-links">
+      {{ partial "page_links" (dict "page" $item "is_list" 1) }}
+    </div>
+  {{ end }}
+</div>

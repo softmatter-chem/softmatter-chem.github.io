@@ -1,0 +1,18 @@
+buttons:
+  - id: email
+    enable: true
+    icon: envelope
+    icon_pack: fas
+    url: "mailto:?subject={title}&body={url}"
+
+  - id: weibo
+    enable: true
+    icon: weibo
+    icon_pack: fab
+    url: "https://service.weibo.com/share/share.php?url={url}&title={title}"
+
+  - id: qzone
+    enable: true
+    icon: qq
+    icon_pack: fab
+    url: "https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url={url}&title={title}"

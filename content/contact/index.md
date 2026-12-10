@@ -1,6 +1,6 @@
 ---
 title: Contact
-date: 2022-10-24
+date: 2026-11-20
 
 type: landing
 
@@ -8,62 +8,41 @@ sections:
   - block: contact
     content:
       title: Contact
-      text: |-
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer tempus augue non tempor egestas. Proin nisl nunc, dignissim in accumsan dapibus, auctor ullamcorper neque. Quisque at elit felis. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Aenean eget elementum odio. Cras interdum eget risus sit amet aliquet. In volutpat, nisl ut fringilla dignissim, arcu nisl suscipit ante, at accumsan sapien nisl eu eros.
-      email: test@example.org
-      phone: 888 888 88 88
-      address:
-        street: 450 Serra Mall
-        city: Stanford
-        region: CA
-        postcode: '94305'
-        country: United States
-        country_code: US
-      coordinates:
-        latitude: '37.4275'
-        longitude: '-122.1697'
-      directions: Enter Building 1 and take the stairs to Office 200 on Floor 2
-      office_hours:
-        - 'Monday 10:00 to 13:00'
-        - 'Wednesday 09:00 to 10:00'
-      appointment_url: 'https://calendly.com'
-      #contact_links:
-      #  - icon: comments
-      #    icon_pack: fas
-      #    name: Discuss on Forum
-      #    link: 'https://discourse.gohugo.io'
-    
-      # Automatically link email and phone or display as text?
+      text: |
+        我们诚挚欢迎国内同行来访交流，开展学术合作与科研互动。烟台是一座美丽的海滨城市，欢迎大家在学术交流之余，感受这座城市的海滨风光与人文魅力。同时，我们也欢迎对科研充满热情的本科生加入课题组，参与科研训练与创新实践；也期待有志于相关研究的优秀研究生加入我们，共同探索科学问题，开展有趣而有意义的研究。
+        
+        We warmly welcome academic visits and research collaborations, and invite you to enjoy the coastal charm of Yantai. We also welcome enthusiastic undergraduate students and prospective graduate students to join our research group!
+
+
+      email: tao.zhang"艾特"ytu.edu.cn
+
+      address: 
+        street: School of Chemistry and Chemical Engineering
+        city: Yantai University, Bajiaowan Campus
+        region: Shandong
+        postcode: '264006'
+        country: China
+        country_code: CN
+
       autolink: true
-    
-      # Email form provider
-      form:
-        provider: netlify
-        formspree:
-          id:
-        netlify:
-          # Enable CAPTCHA challenge to reduce spam?
-          captcha: false
+
     design:
       columns: '1'
 
   - block: markdown
     content:
-      title:
-      subtitle: ''
-      text:
+      title: ''
+      text: |
+        <iframe
+          src="https://www.amap.com/ssr/embed/place?lng=121.128469&lat=37.657113&name=烟台大学八角湾校区化学化工学院&address=山东省烟台市福山区吉林路1号&zoom=14&platform=pc"
+          width="100%"
+          height="400"
+          style="border:0; border-radius:3px;"
+          loading="lazy"
+          allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin">
+        </iframe>
     design:
       columns: '1'
-      background:
-        image: 
-          filename: contact.jpg
-          filters:
-            brightness: 1
-          parallax: false
-          position: center
-          size: cover
-          text_color_light: true
-      spacing:
-        padding: ['20px', '0', '20px', '0']
-      css_class: fullscreen
 ---
+

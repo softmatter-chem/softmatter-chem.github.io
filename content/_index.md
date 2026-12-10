@@ -5,24 +5,77 @@ date: 2022-10-24
 type: landing
 
 sections:
+  # 1. Homepage introduction
   - block: hero
     content:
       title: |
-        Wowchemy
+        Soft Matter Chemistry
         Research Group
       image:
         filename: welcome.jpg
       text: |
-        <br>
+
+        @Yantai University
         
-        The **Wowchemy Research Group** has been a center of excellence for Artificial Intelligence research, teaching, and practice since its founding in 2016.
-  
+        Our research focuses on DNA nanotechnology, molecular self-assembly, colloidal systems, and functional soft materials.
+
+
+
+# 2. Research highlights
+  - block: markdown
+    content:
+      title: Research Highlights
+      text: |
+        <div class="row g-4">
+
+          <div class="col-12 col-md-4 text-center">
+            <img src="/research/highlights-01.jpg"
+                 class="img-fluid"
+                 style="width:100%; aspect-ratio:4/5; object-fit:cover;"
+                 alt="PI 02">
+            <h3 class="mt-3"> </h3>
+            <p> </p>
+            <p>Hydrophobic eutectogels for stable underwater sensing and distress alarms</p>
+            <p>Mater. Horiz. 2025 <a href="https://doi.org/10.1039/d5mh01437a">Read the full text →</a></p>
+          </div>
+
+
+          <div class="col-12 col-md-4 text-center">
+            <img src="/research/highlights-02.jpg"
+                 class="img-fluid"
+                 style="width:100%; aspect-ratio:4/5; object-fit:cover;"
+                 alt="PI 03">
+            <h3 class="mt-3"> </h3>
+            <p> </p>
+            <p>Controlled fabrication of aerogels for water/ion transport applications</p>
+            <p>Chem. Eng. J. 2026 <a href="https://doi.org/10.1016/j.cej.2025.171720">Read the full text →</a></p>
+          </div>
+
+
+          <div class="col-12 col-md-4 text-center">
+            <img src="/research/highlights-03.png"
+                 class="img-fluid"
+                 style="width:100%; aspect-ratio:4/5; object-fit:cover;"
+                 alt="PI 01">
+            <h3 class="mt-3"> </h3>
+            <p>Engineering DNA nanostructure flexibility through molecular spacers</p>
+            <p>Soft Matter 2025 <a href="https://doi.org/10.1039/D4SM01028K">Read the full text →</a></p>
+          </div>
+
+
+        </div>
+    design:
+      columns: '1'
+
+
+
+  # 3. Latest news
   - block: collection
     content:
       title: Latest News
       subtitle:
       text:
-      count: 5
+      count: 2
       filters:
         author: ''
         category: ''
@@ -35,40 +88,26 @@ sections:
     design:
       view: card
       columns: '1'
-  
-  - block: markdown
-    content:
-      title:
-      subtitle: ''
-      text:
-    design:
-      columns: '1'
-      background:
-        image: 
-          filename: coders.jpg
-          filters:
-            brightness: 1
-          parallax: false
-          position: center
-          size: cover
-          text_color_light: true
-      spacing:
-        padding: ['20px', '0', '20px', '0']
-      css_class: fullscreen
 
+
+
+  # 4. Latest preprints
   - block: collection
     content:
-      title: Latest Preprints
+      title: Latest Publications
       text: ""
-      count: 5
+      count: 2
       filters:
         folders:
           - publication
-        publication_type: 'article'
+        publication_type: ''
     design:
       view: citation
       columns: '1'
 
+
+
+  # 5. Team page link
   - block: markdown
     content:
       title:

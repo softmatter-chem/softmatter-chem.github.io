@@ -1,0 +1,91 @@
+{{- define "main" -}}
+
+{{/* Require Isotope */}}
+{{ $.Page.Store.Set "has_isotope" true }}
+
+{{ partial "page_header.html" . }}
+
+<div class="universal-wrapper">
+  <div class="row">
+    <div class="col-lg-12">
+
+      {{ with .Content }}
+      <div class="article-style">{{ . }}</div>
+      {{ end }}
+
+      {{/* Collect distinct publication types. */}}
+      {{ $pubtypes := slice }}
+      {{ range .Pages.ByDate.Reverse }}
+        {{ with .Params.publication_types }}
+          {{ range . }}
+            {{ $pubtypes = $pubtypes | append . }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+
+      <div class="form-row mb-4 justify-content-end">
+        <div class="col-auto">
+          <input type="search" class="filter-search form-control form-control-sm" placeholder="{{ i18n "search_placeholder" }}" autocapitalize="off"
+          autocomplete="off" autocorrect="off" role="textbox" spellcheck="false">
+        </div>
+        <div class="col-auto">
+          <select class="pub-filters pubtype-select form-control form-control-sm" data-filter-group="pubtype">
+            <option value="*">{{ i18n "publication_type" }}</option>
+            {{ range $taxonomy := sort (uniq $pubtypes) }}
+            <option value=".pubtype-{{ $taxonomy }}">
+              {{ i18n (printf "pub_%s" (strings.Replace $taxonomy "-" "_")) | default (strings.Title $taxonomy) }}
+            </option>
+            {{ end }}
+          </select>
+        </div>
+      </div>
+
+      <div id="container-publications">
+
+        {{ $previousYear := "" }}
+
+        {{ range $index, $item := .Pages.ByDate.Reverse }}
+
+          {{ $year := $item.Date.Format "2006" }}
+
+          {{/* Add a year heading before the first publication of each year. */}}
+          {{ if ne $year $previousYear }}
+
+            {{ $yearPubtypes := slice }}
+
+            {{ range $.Pages }}
+              {{ if eq (.Date.Format "2006") $year }}
+                {{ if .Params.publication_types }}
+                  {{ $yearPubtypes = $yearPubtypes | append (index .Params.publication_types 0) }}
+                {{ else }}
+                  {{ $yearPubtypes = $yearPubtypes | append "0" }}
+                {{ end }}
+              {{ end }}
+            {{ end }}
+
+            <div class="grid-sizer col-lg-12 isotope-item publication-year year-{{ $year }} {{ range uniq $yearPubtypes }}pubtype-{{ . }} {{ end }}">
+              <h2>{{ $year }}</h2>
+            </div>
+
+            {{ $previousYear = $year }}
+
+          {{ end }}
+
+          {{ if $item.Params.publication_types }}
+            {{ $.Scratch.Set "pubtype" (index $item.Params.publication_types 0) }}
+          {{ else }}
+            {{ $.Scratch.Set "pubtype" 0 }}
+          {{ end }}
+
+          <div class="grid-sizer col-lg-12 isotope-item pubtype-{{ $.Scratch.Get "pubtype" }} year-{{ $year }}">
+            {{ partial "functions/render_view" (dict "page" $ "item" $item "view" ($.Params.view | default "compact") "index" $index) }}
+          </div>
+
+        {{ end }}
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{{- end -}}

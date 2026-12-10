@@ -5,3 +5,13 @@
 /resources/
 public/
 assets/jsconfig.json
+
+# macOS
+.DS_Store
+
+# Hugo build lock
+.hugo_build.lock
+
+# Backup files
+*.bak
+*.bak.*

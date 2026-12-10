@@ -1,0 +1,80 @@
+{{- define "main" -}}
+
+{{/* Author profile page. */}}
+
+{{ if not .File }}
+<div class="universal-wrapper pt-3">
+  <h1>{{ .Title }}</h1>
+</div>
+{{ end }}
+
+<section id="profile-page" class="pt-5">
+  <div class="container">
+
+    {{/* Show the About block if an account exists for this user. */}}
+    {{ if .File }}
+      {{ $widget := "blocks/v1/about.html" }}
+      {{ $username := (path.Base .File.Dir) }}
+      {{ $params := dict "wcPage" $ "wcBlock" . "author" $username }}
+      {{ partial $widget $params }}
+
+{{ with .Params.patents }}
+<h3>Patents</h3>
+<ol>
+  {{ range . }}
+  <li>
+    {{ .inventors }}. {{ .title }}：{{ .number }} (P).
+    {{ .date }}（授权{{ with .grant }}：{{ . }}{{ end }}）.
+  </li>
+  {{ end }}
+</ol>
+{{ end }}
+
+    {{ end }}
+
+    {{/* Find publications by matching the author's name. */}}
+    {{ $authorName := .Title }}
+    {{ $publications := slice }}
+
+    {{ range site.Pages }}
+      {{ if and (eq .Section "publication") (in .Params.authors $authorName) }}
+        {{ $publications = $publications | append . }}
+      {{ end }}
+    {{ end }}
+
+
+
+{{/* Show selected representative publications if specified. */}}
+{{ $selected := .Params.representative_publications }}
+
+{{ if $selected }}
+<h3>Selected Publications</h3>
+<ul>
+  {{ range $selected }}
+    {{ $pub := site.GetPage (printf "/publication/%s" .) }}
+    {{ with $pub }}
+    <li>{{ partial "views/citation.html" (dict "item" . ) }}</li>
+    {{ end }}
+  {{ end }}
+</ul>
+{{ else }}
+  {{/* Keep latest five publications for profiles without selections. */}}
+  {{ $query := first 5 (sort $publications "Date" "desc") }}
+  {{ if $query }}
+  <h3>{{ i18n "user_profile_latest" | default "Latest" }}</h3>
+  <ul>
+    {{ range $query }}
+    <li>{{ partial "views/citation.html" (dict "item" . "hide_authors" true) }}</li>
+    {{ end }}
+  </ul>
+  {{ end }}
+{{ end }}
+
+<a href="{{ "publication" | relLangURL }}">View all publications →</a>
+
+
+
+  </div>
+</section>
+
+{{- end -}}
