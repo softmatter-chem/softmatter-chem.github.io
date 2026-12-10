@@ -45,7 +45,7 @@ sections:
 
         #### 2026
 
-        <ul style="columns: 3; column-gap: 3rem; padding-left: 1.2rem;">
+        <ul style="columns: 2; column-gap: 3rem; padding-left: 1.2rem;">
 
           <li>王小雪 （中国海洋大学）</li>
           <li>赵康</li>
@@ -61,7 +61,7 @@ sections:
 
         #### 2025
 
-        <ul style="columns: 3; column-gap: 3rem; padding-left: 1.2rem;">
+        <ul style="columns: 2; column-gap: 3rem; padding-left: 1.2rem;">
 
           <li>刘星辉（中国石油大学）</li>
           <li>王龙飞（天津大学）</li>
@@ -71,7 +71,7 @@ sections:
 
         #### 2024
 
-        <ul style="columns: 3; column-gap: 3rem; padding-left: 1.2rem;">
+        <ul style="columns: 2; column-gap: 3rem; padding-left: 1.2rem;">
         
           <li>李昊（青岛大学）</li>
 
@@ -79,7 +79,7 @@ sections:
 
         #### 2023
 
-        <ul style="columns: 3; column-gap: 3rem; padding-left: 1.2rem;">
+        <ul style="columns: 2; column-gap: 3rem; padding-left: 1.2rem;">
         
           <li>宋梓玉</li>
           <li>路思楠（南京大学）</li>
@@ -91,7 +91,7 @@ sections:
 
          #### 2022
 
-        <ul style="columns: 3; column-gap: 3rem; padding-left: 1.2rem;">
+        <ul style="columns: 2; column-gap: 3rem; padding-left: 1.2rem;">
         
           <li>陈雅洁</li>
           <li>吴琳琳（哈尔滨工业大学）</li>
@@ -101,7 +101,7 @@ sections:
 
          #### 2021
 
-        <ul style="columns: 3; column-gap: 3rem; padding-left: 1.2rem;">
+        <ul style="columns: 2; column-gap: 3rem; padding-left: 1.2rem;">
         
           <li>高岩（南京工业大学）</li>
           <li>王夏蕊（湖南大学）</li>
@@ -113,7 +113,7 @@ sections:
 
          #### 2020
 
-        <ul style="columns: 3; column-gap: 3rem; padding-left: 1.2rem;">
+        <ul style="columns: 2; column-gap: 3rem; padding-left: 1.2rem;">
         
           <li>王冠军（华东理工大学）</li>
           <li>窦好武</li>
