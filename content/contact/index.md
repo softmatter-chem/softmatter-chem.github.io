@@ -9,12 +9,12 @@ sections:
     content:
       title: Contact
       text: |
-        我们诚挚欢迎国内同行来访交流，开展学术合作与科研互动。烟台是一座美丽的海滨城市，欢迎大家在学术交流之余，感受这座城市的海滨风光与人文魅力。同时，我们也欢迎对科研充满热情的本科生加入课题组，参与科研训练与创新实践；也期待有志于相关研究的优秀研究生加入我们，共同探索科学问题，开展有趣而有意义的研究。
+        我们诚挚欢迎同行朋友来访交流，开展学术合作与科研互动。烟台是一座美丽的海滨城市，欢迎大家在学术交流之余，感受这座城市的海滨风光与人文魅力。同时，我们也欢迎对科研充满热情的本科生加入课题组，参与科研训练与创新实践；也期待有志于相关研究的优秀研究生加入我们，共同探索科学问题，开展有趣而有意义的研究。
         
         We warmly welcome academic visits and research collaborations, and invite you to enjoy the coastal charm of Yantai. We also welcome enthusiastic undergraduate students and prospective graduate students to join our research group!
 
 
-      email: tao.zhang"艾特"ytu.edu.cn
+      email: wuwenna"艾特"ytu.edu.cn
 
       address: 
         street: School of Chemistry and Chemical Engineering
