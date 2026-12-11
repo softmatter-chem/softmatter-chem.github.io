@@ -31,7 +31,7 @@ sections:
           <div class="col-12 col-md-4 text-center">
             <img src="/research/highlights-01.jpg"
                  class="img-fluid"
-                 style="width:100%; aspect-ratio:4/5; object-fit:cover;"
+                 style="width:100%; aspect-ratio:1/1; object-fit:cover;"
                  alt="PI 02">
             <h3 class="mt-3"> </h3>
             <p> </p>
@@ -43,7 +43,7 @@ sections:
           <div class="col-12 col-md-4 text-center">
             <img src="/research/highlights-02.jpg"
                  class="img-fluid"
-                 style="width:100%; aspect-ratio:4/5; object-fit:cover;"
+                 style="width:100%; aspect-ratio:1/1; object-fit:cover;"
                  alt="PI 03">
             <h3 class="mt-3"> </h3>
             <p> </p>
@@ -55,7 +55,7 @@ sections:
           <div class="col-12 col-md-4 text-center">
             <img src="/research/highlights-03.png"
                  class="img-fluid"
-                 style="width:100%; aspect-ratio:4/5; object-fit:cover;"
+                 style="width:100%; aspect-ratio:1/1; object-fit:cover;"
                  alt="PI 01">
             <h3 class="mt-3"> </h3>
             <p>Engineering DNA nanostructure flexibility through molecular spacers</p>
